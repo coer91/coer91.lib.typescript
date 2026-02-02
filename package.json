@@ -1,0 +1,48 @@
+{
+  "version": "0.0.68",
+  "name": "coer91.typescript",
+  "author": "Christian Omar Escamilla Rodríguez",
+  "license": "MIT",
+  "description": "This library provides general tools for any project that uses TS",
+  "keywords": [
+    "Tools",
+    "Interfaces",
+    "Extensions"
+  ],
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./extensions": {
+      "import": "./dist/extensions/index.js",
+      "types": "./dist/extensions/index.d.ts"
+    },
+    "./interfaces": {
+      "import": "./dist/interfaces/index.js",
+      "types": "./dist/interfaces/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build:lib": "tsc && npm run copy:extensions",
+    "copy:extensions": "xcopy src\\extensions dist\\extensions /E /I /Y",
+    "publish:npm": "npm run build:lib && npm publish --access public"
+  },
+  "dependencies": {
+    "file-saver": "^2.0.5",
+    "rxjs": "^7.8.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.7",
+    "typescript": "^5.9.2"
+  }
+}
